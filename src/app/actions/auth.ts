@@ -50,7 +50,8 @@ function friendlyAuthError(message: string): string {
   }
   // السبب الحقيقي يُسجَّل في Vercel Logs فقط ولا يُعرض للزائر
   console.error('[auth] unexpected error:', message);
-  return GENERIC_ERROR;
+  const code = message.replace(/[^\x20-\x7E]/g, '').trim().slice(0, 90);
+  return code ? `${GENERIC_ERROR} (السبب الفني: ${code})` : GENERIC_ERROR;
 }
 
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));

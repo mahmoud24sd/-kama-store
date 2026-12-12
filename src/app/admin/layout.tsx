@@ -37,6 +37,7 @@ const LINKS: NavLink[] = [
   { href: '/admin/referrals', label: 'لينك الإحالة بتاعي', icon: Link2 },
   { href: '/admin/earnings', label: 'الأرباح والسحب', icon: Wallet, perm: 'withdraw' },
   { href: '/admin/users', label: 'المستخدمون', icon: UserCog, owner: true },
+  { href: '/admin/storage', label: 'مساحة التخزين', icon: Boxes, owner: true },
   { href: '/admin/team', label: 'الفريق والصلاحيات', icon: ShieldCheck, owner: true },
   { href: '/admin/telegram', label: 'بوت تليجرام', icon: Link2, perm: 'telegram_bot' },
   { href: '/admin/telegram-import', label: 'استيراد تليجرام', icon: Link2, perm: 'telegram_import' },

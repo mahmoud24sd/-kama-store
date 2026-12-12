@@ -173,6 +173,24 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   redirect(safeNext(formData.get('next')));
 }
 
+/** الدخول / التسجيل بحساب جوجل (Gmail) */
+export async function googleSignIn(formData: FormData) {
+  const next = safeNext(formData.get('next'));
+  let url: string | null = null;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(next)}` },
+    });
+    if (!error) url = data.url;
+    else console.error('[auth] google oauth:', error.message);
+  } catch (e) {
+    console.error('[auth] google oauth exception:', errMsg(e));
+  }
+  redirect(url ?? '/auth/login?error=google');
+}
+
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
